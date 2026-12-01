@@ -253,7 +253,7 @@ button {
 
 .hero-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -887,14 +887,14 @@ button {
 /* ── Responsive Breakpoints ── */
 @media (max-width: 960px) {
   .hero-stats {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
-  .stat-cell:nth-child(2) {
+  .stat-cell {
     border-right: none;
-  }
-  .stat-cell:nth-child(1),
-  .stat-cell:nth-child(2) {
     border-bottom: 1px solid var(--border);
+  }
+  .stat-cell:last-child {
+    border-bottom: none;
   }
   .featured-grid,
   .stack-grid,

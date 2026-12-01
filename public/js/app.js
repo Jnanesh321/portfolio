@@ -13,12 +13,10 @@
   }
 
   function renderHero(profile) {
-    const locationEl = document.getElementById('hero-location');
     const roleEl = document.getElementById('hero-role');
     const leadEl = document.getElementById('hero-lead');
     const statsEl = document.getElementById('hero-stats');
 
-    if (locationEl) locationEl.textContent = profile.contact.location;
     if (roleEl) roleEl.textContent = `${profile.role}.`;
     if (leadEl) leadEl.textContent = `${profile.headline} ${profile.summary}`;
 

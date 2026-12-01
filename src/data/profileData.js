@@ -8,9 +8,9 @@ const profileData = {
   name: 'Jnanesh Sharma H.',
   handle: 'jnanesh.sh',
   role: 'Backend & Systems Engineer',
-  headline: 'Building low-latency server runtimes, distributed APIs, and local AI tooling.',
+  headline: 'Building low-latency server runtimes, distributed APIs, and local-first AI tooling.',
   summary:
-    'Computer Science undergraduate at VCET (VTU) focused on backend architecture, production security pipelines, high-concurrency Java/Node.js systems, and local-first ML/Rust tooling.',
+    'Focused on backend architecture, production security pipelines, high-concurrency Java/Node.js systems, and systems engineering.',
   education: {
     institution: 'Vivekananda College of Engineering and Technology (VCET)',
     affiliation: 'Visvesvaraya Technological University (VTU)',
@@ -18,20 +18,19 @@ const profileData = {
     status: '3rd Year, Semester 5',
     cgpa: '7.4 / 10.0',
     expectedGraduation: '2028',
-    location: 'Puttur, Karnataka, India'
+    location: 'Karnataka, India'
   },
   contact: {
     email: 'jnaneshsharmah@gmail.com',
     github: 'https://github.com/Jnanesh321',
     linkedin: LINKEDIN_URL,
     resume: '/resume',
-    location: 'Puttur, IN'
+    location: 'India'
   },
   stats: [
-    { label: 'Server Manager', value: 'MGU.One', context: 'MGU.One · Aug 2025 – Present' },
-    { label: 'Production Intern', value: '6 Months', context: 'Akanksha Charitable Trust · Prep4E' },
+    { label: 'Production Backend', value: 'Prep4E', context: 'Akanksha Charitable Trust (1K+ Downloads)' },
     { label: 'Full-Stack & DB', value: 'O~Bele', context: 'obele.jnaneshsharma.xyz' },
-    { label: 'Academic', value: '7.4 CGPA', context: 'B.E. CSE · VCET (VTU)' }
+    { label: 'Server Manager', value: 'MGU.One', context: 'Aug 2025 – Present' }
   ],
   experience: [
     {
