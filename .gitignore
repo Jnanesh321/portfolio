@@ -17,3 +17,6 @@ Thumbs.db
 # Vercel
 .vercel/
 
+# Local pre-revamp backups
+_backup/
+

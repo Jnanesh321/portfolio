@@ -1,61 +1,82 @@
 /**
  * Skills Data Layer - Single Source of Truth
- * Grouped into Core / Working Knowledge / Exploring (no percentages)
- * STRICTLY based on resume.html and verified project implementations.
+ * Four categorized engineering domains without percentage bars.
  */
 
 const skillsData = {
-  tiers: [
+  categories: [
     {
-      id: 'core',
-      name: 'Core Competencies',
-      badge: 'Production & Systems',
-      description: 'Technologies and computer science foundations utilized in production backends, server infrastructure, and daily engineering.',
-      skills: [
-        { name: 'Node.js', category: 'Backend' },
-        { name: 'Express.js', category: 'Backend' },
-        { name: 'RESTful APIs', category: 'Backend' },
-        { name: 'JavaScript (ES6+)', category: 'Languages' },
-        { name: 'Java 17', category: 'Languages' },
-        { name: 'C++', category: 'Languages' },
-        { name: 'MongoDB', category: 'Database' },
-        { name: 'Data Structures & Algorithms', category: 'CS Fundamentals' },
-        { name: 'OOP & System Design', category: 'CS Fundamentals' },
-        { name: 'DBMS', category: 'CS Fundamentals' }
+      id: 'systems-backend',
+      index: '01',
+      name: 'Systems & Backend',
+      description: 'Low-latency runtimes, concurrency, API design, and relational persistence.',
+      items: [
+        'Node.js',
+        'Express.js',
+        'Java 17',
+        'Paper / Bukkit API',
+        'Rust',
+        'C / C++',
+        'PostgreSQL',
+        'MongoDB',
+        'SQLite',
+        'RESTful APIs',
+        'JWT & Auth Hardening',
+        'In-Process Schedulers'
       ]
     },
     {
-      id: 'working',
-      name: 'Working Knowledge',
-      badge: 'Applied & Tooling',
-      description: 'Frameworks, languages, and development tooling actively used across projects, coursework, and team collaborations.',
-      skills: [
-        { name: 'React', category: 'Frontend' },
-        { name: 'C', category: 'Languages' },
-        { name: 'Python', category: 'Languages' },
-        { name: 'Git & GitHub', category: 'Tooling' },
-        { name: 'Relational Schemas', category: 'Database' },
-        { name: 'Linux / Bash', category: 'Systems' },
-        { name: 'JWT Authentication', category: 'Security' },
-        { name: 'Firebase Cloud Messaging (FCM)', category: 'Cloud Services' }
+      id: 'fullstack-web',
+      index: '02',
+      name: 'Full-Stack Web & Mobile',
+      description: 'Type-safe application architecture, ORMs, and cross-platform clients.',
+      items: [
+        'TypeScript',
+        'JavaScript (ES6+)',
+        'Next.js',
+        'React',
+        'Expo React Native',
+        'Prisma ORM',
+        'Neon PostgreSQL',
+        'Firebase Auth & FCM',
+        'Firestore',
+        'HTML5 / CSS3'
       ]
     },
     {
-      id: 'exploring',
-      name: 'Exploring & Systems Research',
-      badge: 'Specialized Architecture',
-      description: 'Specialized paradigms, autonomous integrations, and game server concurrency models under active engineering study.',
-      skills: [
-        { name: 'Distributed Microservices', category: 'Architecture' },
-        { name: 'Bukkit Async Concurrency', category: 'Systems' },
-        { name: 'Paper API (Minecraft 1.21.x)', category: 'Game Infrastructure' },
-        { name: 'AI Headless Bridges & Daemons', category: 'AI Systems' },
-        { name: 'In-process Schedulers', category: 'Systems' }
+      id: 'ai-ml-inference',
+      index: '03',
+      name: 'AI/ML & Local Inference',
+      description: 'From-scratch transformer training, local SLM runtimes, and forecasting pipelines.',
+      items: [
+        'PyTorch (CUDA)',
+        'Transformer Architecture',
+        'Ollama (qwen3:4b)',
+        'Python',
+        'scikit-learn',
+        'Random Forest / Regression',
+        'Headless AI Gateways',
+        'Prompt & Context Sandboxing'
+      ]
+    },
+    {
+      id: 'infra-tooling',
+      index: '04',
+      name: 'Infrastructure & Tooling',
+      description: 'Desktop runtimes, process isolation, testing, and deployment automation.',
+      items: [
+        'Tauri 2',
+        'Bun',
+        'Docker',
+        'Linux / systemd',
+        'Bash',
+        'Pterodactyl Panel',
+        'Jest / Unit Testing',
+        'Git & GitHub',
+        'Vercel'
       ]
     }
   ]
 };
 
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = skillsData;
-}
+module.exports = skillsData;

@@ -4,11 +4,14 @@ class ProjectService {
   getAllProjects() {
     return projectsData.map(p => ({
       id: p.id,
+      tier: p.tier,
+      index: p.index,
       title: p.title,
       subtitle: p.subtitle,
       category: p.category,
       status: p.status,
-      theme: p.theme,
+      github: p.github,
+      liveUrl: p.liveUrl,
       overview: p.overview,
       techStack: p.techStack,
       cheers: p.cheers

@@ -1,386 +1,434 @@
+/**
+ * Projects & Systems Data Layer - Single Source of Truth
+ */
+
 const projects = [
   {
     id: 'obele',
-    title: 'O~Bele / Payaswini',
-    subtitle: 'Agricultural Tool & Equipment Rental Platform',
-    category: 'Agritech & Platform Engineering',
-    status: 'In Active Development',
-    themeKey: 'agriculture',
-    logo: '/assets/themes/obele/logos/obele-logo.svg',
+    tier: 'featured',
+    index: '01',
+    title: 'O~Bele',
+    subtitle: 'Peer-to-Peer Agricultural Equipment Rental Platform',
+    category: 'Full-Stack Marketplace',
     role: 'Lead Backend & Platform Engineer',
     timeline: '2025 — Present',
+    status: 'Live',
     github: 'https://github.com/Jnanesh321/Payaswini-O-Bele',
-    liveUrl: null,
-    theme: {
-      name: 'Emerald Harvest & Payaswini',
-      key: 'agriculture',
-      accent: '#10b981',
-      accent2: '#f59e0b',
-      bg: '#051811',
-      surface: '#0d281e',
-      border: 'rgba(16, 185, 129, 0.3)',
-      lightBg: '#f0fdf4',
-      lightSurface: '#ffffff',
-      badge: '🌾 Payaswini AgriTech'
-    },
-    equipmentGallery: [
-      { name: 'Power Tiller', icon: '/assets/themes/obele/images/power-tiller.svg', rate: '₹450/hr' },
-      { name: 'Paddy Transplanter', icon: '/assets/themes/obele/images/transplanter.svg', rate: '₹600/hr' },
-      { name: 'Irrigation Water Pump', icon: '/assets/themes/obele/images/water-pump.svg', rate: '₹200/hr' },
-      { name: 'Battery Sprayer', icon: '/assets/themes/obele/images/battery-sprayer.svg', rate: '₹120/hr' },
-      { name: 'Rotary Weed Cutter', icon: '/assets/themes/obele/images/weed-cutter.svg', rate: '₹250/hr' },
-      { name: 'Arecanut Harvest Tool', icon: '/assets/themes/obele/images/harvesting-tool.svg', rate: '₹350/hr' }
-    ],
-    overview: 'A national-scale farm-tool and equipment rental marketplace (Amazon/Zomato-style UX) connecting machinery owners with smallholder farmers and verified equipment operators across agricultural regions.',
-    problem: 'Farm machinery in agricultural districts sits idle outside peak windows, while smallholders face severe labor shortages during harvest. Traditional rentals lacked verified operators and standardized confirmation SLAs.',
-    solution: 'Engineered a specialized booking lifecycle supporting hourly/daily billing models, equipment security deposits, and a certified-operator enforcement layer with an automated 4-hour confirmation SLA.',
+    liveUrl: 'https://obele.jnaneshsharma.xyz',
+    overview:
+      'Peer-to-peer agricultural equipment rental platform connecting machinery owners with smallholder farmers and certified operators across regional markets.',
+    problem:
+      'Idle farm machinery outside peak windows and fragmented manual bookings lacked verified operator enforcement and standardized confirmation SLAs.',
+    solution:
+      'Built a type-safe Next.js and TypeScript platform backed by Prisma, Neon PostgreSQL, and Firebase Authentication with an automated 4-hour operator confirmation SLA and escrow deposit lifecycle.',
     highlights: [
-      '4-Hour Operator SLA: State-machine driven booking confirmation preventing silent fallback to uncertified operation.',
-      'Security Deposit & Escrow: Automated deposit reserve mechanism holding refundable deposits until tool return inspection.',
-      'Multi-tier Billing Engine: Hourly and daily rental rate engine factoring equipment wear, fuel/consumables, and operator charges.',
-      'Equipment Fleet SVGs: Designed and integrated custom vector SVG assets for power tillers, transplanters, water pumps, and weed cutters.'
+      '4-Hour Operator SLA: State-machine booking flow preventing silent fallback to uncertified operation.',
+      'Relational Integrity: Normalized Prisma schema on Neon PostgreSQL for equipment, bookings, deposits, and operator assignments.',
+      'Firebase Auth Integration: Role-aware authentication for equipment owners, operators, and renters.',
+      'Multi-Tier Billing: Hourly and daily rental rate calculations factoring operator charges and security deposits.'
     ],
     metrics: [
-      { label: 'Confirmation SLA', value: '4 Hours' },
-      { label: 'Booking Lifecycle', value: '6 States' },
-      { label: 'Fleet Equipment', value: '6 Vector SVGs' }
+      { label: 'Stack', value: 'Next.js / TS' },
+      { label: 'Database', value: 'Neon Postgres' },
+      { label: 'Booking SLA', value: '4 Hours' }
     ],
     architecture: [
       {
-        title: 'Certified Operator SLA Machine',
-        description: 'Implements a 4-hour confirmation state machine. If an owner fails to confirm an operator within the SLA window, the system halts payment capture and prevents silent fallback to uncertified self-service.'
+        title: 'Prisma + Neon PostgreSQL Schema',
+        description: 'Transactional booking state transitions ensuring atomic inventory locking and deposit tracking.'
       },
       {
-        title: 'Modular Express Routing',
-        description: 'Structured using dedicated route controllers, business validation middleware, and atomic status transition helpers.'
+        title: 'Certified Operator SLA State Machine',
+        description: 'Enforces a 4-hour confirmation window before payment capture, preventing unverified self-service fallback.'
       },
       {
-        title: 'Consumable & Meter Tracking',
-        description: 'Enables fuel and engine hour tracking pre- and post-rental for accurate wear-and-tear assessment.'
+        title: 'Firebase Authentication Layer',
+        description: 'Stateless token verification guarding owner, operator, and renter endpoints.'
       }
     ],
-    techStack: ['Node.js', 'Express.js', 'REST APIs', 'SVG Engineering', 'State Machine', 'Request Validation'],
-    sampleEndpoint: `// POST /api/rentals/book-with-operator
-router.post('/book', validateRentalPayload, async (req, res) => {
-  const { machineryId, durationHours, requireOperator } = req.body;
-  const booking = await rentalService.createBooking({
-    machineryId,
-    durationHours,
-    requireOperator,
-    slaExpiresAt: new Date(Date.now() + 4 * 3600 * 1000)
+    techStack: ['Next.js', 'TypeScript', 'Prisma', 'Neon PostgreSQL', 'Firebase Auth'],
+    sampleEndpoint: `// Booking SLA creation with Prisma transaction
+const booking = await prisma.$transaction(async (tx) => {
+  return tx.booking.create({
+    data: {
+      machineryId,
+      renterId,
+      requireOperator: true,
+      slaExpiresAt: new Date(Date.now() + 4 * 3600 * 1000),
+      status: 'PENDING_OPERATOR'
+    }
   });
-  res.status(201).json({ success: true, booking });
 });`,
     cheers: 24
   },
   {
-    id: 'codex',
-    title: 'Codex Learning Platform Backend',
-    subtitle: 'Production Backend Engineering & Security Services',
-    category: 'EdTech & Distributed Services',
-    role: 'Backend Engineering Intern',
+    id: 'prep4e',
+    tier: 'featured',
+    index: '02',
+    title: 'Prep4E Learning Platform Backend',
+    subtitle: 'Production Backend Engineering & Security Services (Akanksha Charitable Trust)',
+    category: 'Production Backend',
+    role: 'Software Intern',
     timeline: 'Jan 2026 — Jul 2026',
-    status: 'Production Internship (Akanksha Charitable Trust)',
+    status: 'Production',
     github: null,
     isPrivate: true,
     privateNote: 'Private Enterprise Repository (Akanksha Charitable Trust)',
-    liveUrl: 'https://codex.akanksha.org',
-    theme: {
-      name: 'Cyber Violet & Sapphire',
-      key: 'cyber',
-      accent: '#6366f1',
-      accent2: '#8b5cf6',
-      bg: '#0b0d1e',
-      surface: '#141732',
-      border: 'rgba(99, 102, 241, 0.25)',
-      lightBg: '#eef2ff',
-      lightSurface: '#ffffff',
-      badge: '⚡ Production Backend (Private)'
-    },
-    overview: 'Core backend engineering at Akanksha Charitable Trust for the Codex learning platform, handling high-concurrency learning metrics, tamper-resistant auth tokens, automated Firebase Cloud Messaging (FCM) streak notifications, and Firestore query optimization.',
-    problem: 'Authentication tokens were vulnerable to malformed payloads, students dropped learning streaks without automated reminders, and unindexed Firestore collections produced high latency on user notification feeds.',
-    solution: 'Hardened JWT token verification interceptor against tampering, engineered an asynchronous Firebase Cloud Messaging (FCM) streak scheduler, and expanded user preference models with comprehensive unit test suites.',
+    liveUrl: 'https://play.google.com/store/apps/details?id=dev.act.codex&hl=en_IN',
+    overview:
+      'Production backend infrastructure for Prep4E by Akanksha Charitable Trust (1K+ downloads, 4.7★ rating on Google Play), powering student authentication, gamification milestones, and push notification pipelines.',
+    problem:
+      'Authentication middleware needed stricter tamper rejection, students lacked automated streak reminders, and unindexed Firestore queries increased notification feed latency.',
+    solution:
+      'Hardened JWT verification interceptors, built an in-process Firebase Cloud Messaging (FCM) streak scheduler, extended user notification preference models, and added Jest unit test coverage.',
     highlights: [
-      'Cryptographic JWT Hardening: Strict signature verification interceptor protecting student learning profiles and token revocation.',
-      'Automated Streak Engine: In-process cron scheduler triggering asynchronous Firebase Cloud Messaging (FCM) push notifications.',
-      'Compound Query Optimization: Firestore indexing reducing notification query round-trip time and read costs.',
-      'High Test Integrity: Developed comprehensive Jest unit test suites for auth verification and user state controllers.'
+      'JWT Security Hardening: Strict signature and payload validation rejecting tampered or malformed tokens.',
+      'In-Process FCM Scheduler: Non-blocking cron worker dispatching localized streak and achievement push notifications.',
+      'Firestore Indexing: Compound index optimization reducing notification query latency and read overhead.',
+      'Unit Test Coverage: Jest suites covering auth edge cases, gamification triggers, and notification dispatch.'
     ],
     metrics: [
-      { label: 'Internship Duration', value: '6 Months' },
-      { label: 'Notification Delivery', value: 'FCM Push' },
-      { label: 'Auth Standard', value: 'Hardened JWT' }
+      { label: 'Google Play', value: '1K+ · 4.7★' },
+      { label: 'Delivery', value: 'Firebase FCM' },
+      { label: 'Auth', value: 'Hardened JWT' }
     ],
     architecture: [
       {
         title: 'JWT Tamper & Expiry Interceptor',
-        description: 'Middleware verifying cryptographic signatures, blacklisted revoked tokens, and edge cases with invalid token formatting.'
+        description: 'Validates cryptographic signatures, token structure, and revocation state before route execution.'
       },
       {
         title: 'In-Process FCM Notification Scheduler',
-        description: 'Engineered a lightweight, non-blocking cron worker that triggers localized push notifications based on user streak milestones.'
+        description: 'Lightweight scheduler evaluating user streak windows and dispatching targeted FCM payloads.'
       },
       {
-        title: 'Firestore Indexing Optimization',
-        description: 'Constructed compound queries and optimized collection indexes to reduce read latency on notification logs.'
+        title: 'Firestore Compound Indexing',
+        description: 'Restructured repository queries and composite indexes for low-latency notification reads.'
       }
     ],
-    techStack: ['Node.js', 'Express.js', 'JWT Auth', 'Firebase FCM', 'Firestore', 'Jest / Unit Tests', 'Security Hardening'],
+    techStack: ['Node.js', 'Express.js', 'JWT Auth', 'Firebase FCM', 'Firestore', 'Jest'],
     sampleEndpoint: `// FCM Streak Reminder Worker
 async function dispatchDailyStreakReminder(userId) {
   const user = await userRepo.findById(userId);
   if (!user.notificationsEnabled || user.streakSavedToday) return;
 
   await fcmService.sendPush(user.deviceToken, {
-    title: '🔥 Keep your streak alive!',
-    body: 'Complete today\\'s lesson to maintain your record!'
+    title: 'Daily Streak Reminder',
+    body: 'Complete today\\'s lesson to maintain your learning streak.'
   });
 }`,
     cheers: 42
   },
   {
-    id: 'elibrary',
-    title: 'E-Library Management System',
-    subtitle: 'Full-Stack MERN Catalog & Borrowing System',
-    category: 'Full-Stack Web Application',
-    role: 'Full-Stack Developer',
-    timeline: '2025',
-    status: 'Completed & Maintained',
-    github: 'https://github.com/Jnanesh321/E-Library-Management',
+    id: 'vision',
+    tier: 'featured',
+    index: '03',
+    title: 'VISION — Personal Desktop Assistant',
+    subtitle: 'Local-First Windows Assistant with Tauri 2, Rust & Ollama Inference',
+    category: 'Desktop & Local AI',
+    role: 'Systems & Desktop Engineer',
+    timeline: '2025 — Present',
+    status: 'Active',
+    github: null,
     liveUrl: null,
-    theme: {
-      name: 'Ocean Cyan & Cobalt',
-      key: 'elibrary',
-      accent: '#06b6d4',
-      accent2: '#3b82f6',
-      bg: '#06131c',
-      surface: '#0b202e',
-      border: 'rgba(6, 182, 212, 0.25)',
-      lightBg: '#ecfeff',
-      lightSurface: '#ffffff',
-      badge: '📚 MERN Stack'
-    },
-    overview: 'A full-stack library management system featuring catalog search, real-time book availability, member account loan tracking, and dynamic overdue fine calculation with persistent MongoDB schemas.',
-    problem: 'Manual library logging caused inventory discrepancies, delayed book returns, and inaccurate catalog indexing with slow lookup times.',
-    solution: 'Built a responsive React UI connected to Express RESTful endpoints with MongoDB schema validation, compound text indexing for rapid catalog searches, and clean controller segregation.',
+    overview:
+      'Local-first Windows desktop assistant built with Tauri 2, Rust, React/TypeScript, Bun, SQLite, and local Ollama (qwen3:4b) inference.',
+    problem:
+      'Cloud-dependent AI assistants introduce network latency, privacy exposure, and recurring API costs for everyday local desktop workflows.',
+    solution:
+      'Engineered a lightweight Rust/Tauri 2 desktop shell paired with a React/TypeScript UI, Bun runtime, local SQLite persistence, and streaming on-device Ollama qwen3:4b inference.',
     highlights: [
-      'Real-Time Inventory: Atomic checkout updates decrementing available copies and preventing race-condition over-borrowing.',
-      'Dynamic Overdue Matrix: Date-differential middleware calculating late fees based on loan durations.',
-      'Compound MongoDB Indices: Text indexing across book titles, ISBNs, and author catalog records for catalog queries.',
-      'Role-Based Access: Dedicated administrative dashboards for librarians and reader checkouts.'
+      'Zero-Cloud Local Inference: Streams responses directly from local Ollama (qwen3:4b) with no external API dependency.',
+      'Tauri 2 + Rust IPC: Native Windows shell integration and low-overhead system command execution.',
+      'SQLite Context Store: Persistent local conversation history, workspace metadata, and fast full-text lookup.',
+      'React + TypeScript + Bun: Responsive desktop interface with fast local bundling and typed IPC contracts.'
     ],
     metrics: [
-      { label: 'Stack Architecture', value: 'MERN Stack' },
-      { label: 'Index Latency', value: 'TODO(verify)' },
-      { label: 'API Pattern', value: 'RESTful MVC' }
+      { label: 'Shell', value: 'Tauri 2 / Rust' },
+      { label: 'Model', value: 'Ollama qwen3:4b' },
+      { label: 'Storage', value: 'SQLite' }
     ],
     architecture: [
       {
-        title: 'Express REST Controllers',
-        description: 'Clean REST API endpoints handling full CRUD operations for book catalogs, author indices, and checkout histories.'
+        title: 'Tauri 2 + Rust Core',
+        description: 'Handles native window lifecycle, OS-level IPC commands, and sandboxed local process execution.'
       },
       {
-        title: 'MongoDB Compound Indexing',
-        description: 'Optimized search queries for title, ISBN, and genre with text indices.'
+        title: 'Local Ollama Streaming Pipeline',
+        description: 'Connects to local Ollama endpoints for qwen3:4b inference with streaming token updates.'
       },
       {
-        title: 'Loan & Overdue Calculations',
-        description: 'Dynamic date comparison middleware that determines penalty fees for overdue returns.'
+        title: 'SQLite Persistence Layer',
+        description: 'Stores session threads, user preferences, and indexed context locally on disk.'
       }
     ],
-    techStack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Mongoose', 'RESTful APIs'],
-    sampleEndpoint: `// POST /api/books/:id/borrow
-router.post('/books/:id/borrow', requireAuth, async (req, res) => {
-  const book = await Book.findById(req.params.id);
-  if (book.availableCopies < 1) return res.status(400).json({ error: 'Out of stock' });
-
-  await Loan.create({ userId: req.user.id, bookId: book._id, dueDate: addDays(14) });
-  book.availableCopies -= 1;
-  await book.save();
-  res.json({ success: true, message: 'Borrowed successfully' });
-});`,
-    cheers: 19
+    techStack: ['Tauri 2', 'Rust', 'React', 'TypeScript', 'Bun', 'SQLite', 'Ollama'],
+    sampleEndpoint: `// Tauri 2 Rust IPC command invoking local Ollama stream
+#[tauri::command]
+async fn query_local_model(prompt: String) -> Result<String, String> {
+  // Streams completion from local Ollama qwen3:4b runtime
+  ollama_client::generate("qwen3:4b", &prompt).await.map_err(|e| e.to_string())
+}`,
+    cheers: 21
   },
   {
     id: 'cells',
-    title: 'Cells AMS',
-    subtitle: 'Android Application for Cells VCET for Academic Monitoring',
-    category: 'Android Application & Academic Monitoring',
+    tier: 'featured',
+    index: '04',
+    title: 'Cells AMS (VCET-AMS)',
+    subtitle: 'Institutional Academic Management & Attendance System',
+    category: 'Full-Stack & Mobile Systems',
     role: 'Backend & Systems Architect',
     timeline: '2025 — Present',
-    status: 'In Active Development',
+    status: 'Active Development',
     github: 'https://github.com/Jnanesh321/Cells-Ams',
     liveUrl: null,
-    theme: {
-      name: 'Crimson Slate',
-      key: 'cells',
-      accent: '#f43f5e',
-      accent2: '#fb7185',
-      bg: '#18070d',
-      surface: '#290e18',
-      border: 'rgba(244, 63, 94, 0.25)',
-      lightBg: '#fff1f2',
-      lightSurface: '#ffffff',
-      badge: '📱 Android App'
-    },
-    overview: 'Android application engineered for Cells VCET to streamline academic monitoring, attendance tracking, eligibility gate alerts, and faculty administrative audit trails.',
-    problem: 'Paper-based and ad-hoc spreadsheet logs lead to attendance tampering, missing audit trails, and slow eligibility reviews for exam hall tickets.',
-    solution: 'Architecting an Express-backed state tracking system and Android client with rapid batch check-in, percentage thresholds, and exportable audit summaries.',
+    overview:
+      'Institutional academic management and attendance tracking platform for VCET built with Express, PostgreSQL, Prisma, and Expo React Native.',
+    problem:
+      'Manual roll-call sheets and fragmented spreadsheets caused slow eligibility audits, lacked day-order calendar support, and offered no granular role-based visibility.',
+    solution:
+      'Engineered an Express + Prisma + PostgreSQL backend paired with an Expo React Native mobile client supporting day-order academic calendars, batch session submission, 75% eligibility alerts, and role-scoped access control.',
     highlights: [
-      'Batch Roll-Call Serialization: Bulk attendance payload ingestion saving hundreds of individual HTTP round-trips per session.',
-      'Eligibility Alert Threshold: Real-time calculation flagging students falling under the statutory 75% attendance criteria.',
-      'Tamper-Resistant Audit Trail: Immutable historical log records for all retroactive attendance edits with admin accountability.',
-      'Android Integration: Mobile app interface built specifically for academic monitoring at VCET.'
+      'Day-Order Calendar Engine: Maps institutional day-order schedules to class sessions and faculty timetables.',
+      'Granular Role Visibility: Scoped permissions separating student, faculty, and administrative views.',
+      'Batch Session Ingestion: Transactional Express endpoints recording full-class attendance in a single payload.',
+      'Eligibility Thresholds: Automated tracking flagging students below the statutory 75% attendance gate.'
     ],
     metrics: [
-      { label: 'Eligibility Gate', value: '75% Criteria' },
-      { label: 'Platform', value: 'Android / VCET' },
-      { label: 'Audit Trail', value: 'Immutable Logs' }
+      { label: 'Backend', value: 'Express / Prisma' },
+      { label: 'Database', value: 'PostgreSQL' },
+      { label: 'Client', value: 'Expo RN' }
     ],
     architecture: [
       {
-        title: 'Batch Attendance Capture',
-        description: 'Express endpoints accepting serialized arrays of member statuses with atomic transactional updates.'
+        title: 'PostgreSQL + Prisma Relational Model',
+        description: 'Models semesters, day-order calendars, courses, batch sessions, and immutable edit audit records.'
       },
       {
-        title: 'Threshold & Alert Engine',
-        description: 'Calculates active percentages and flags members who fall below required 75% attendance criteria.'
+        title: 'Role-Based Visibility Middleware',
+        description: 'Enforces strict per-role data scoping across faculty, coordinator, and student API endpoints.'
+      },
+      {
+        title: 'Expo React Native Client',
+        description: 'Cross-platform mobile interface for rapid roll-call capture and real-time attendance summaries.'
       }
     ],
-    techStack: ['Android', 'Java/Kotlin', 'JavaScript', 'Node.js', 'Express.js', 'Audit Logging'],
-    sampleEndpoint: `// POST /api/attendance/session
-router.post('/session', async (req, res) => {
-  const { cellId, date, records } = req.body;
-  res.json({ success: true, recordedCount: records.length });
+    techStack: ['Express.js', 'PostgreSQL', 'Prisma', 'Expo React Native', 'Node.js'],
+    sampleEndpoint: `// Batch attendance ingestion with Prisma transaction
+router.post('/sessions/:id/attendance', requireRole('FACULTY'), async (req, res) => {
+  const { records } = req.body;
+  const result = await prisma.attendanceRecord.createMany({ data: records });
+  res.json({ success: true, recordedCount: result.count });
 });`,
     cheers: 15
   },
   {
-    id: 'mgu',
-    title: 'MGU.One & Minecraft Systems',
-    subtitle: 'Paper Server Ops, Pterodactyl AI Gateway & Demand-Balancer',
-    category: 'Gaming Infrastructure & Autonomous AI Systems',
-    role: 'Infrastructure Lead & Systems Developer',
-    timeline: '2024 — Present',
-    status: 'Live & Active Administration',
-    github: 'https://github.com/Jnanesh321/upgraded-octo-chainsaw',
-    demandBalancerGithub: 'https://github.com/Jnanesh321/Demand-Balancer',
-    liveUrl: 'https://mgu.one',
-    themeKey: 'minecraft',
-    theme: {
-      name: 'BlockCraft & AIBridge (Minecraft)',
-      key: 'minecraft',
-      accent: '#2cf5d6',
-      accent2: '#4ade80',
-      bg: '#111411',
-      surface: '#1c221c',
-      border: '#3f8e3f',
-      lightBg: '#ecfdf5',
-      lightSurface: '#ffffff',
-      badge: '⛏️ Minecraft Theme'
-    },
-    minecraftAssets: [
-      { name: 'Grass Block', icon: '/assets/themes/minecraft/grass-block.svg' },
-      { name: 'Diamond Sword', icon: '/assets/themes/minecraft/diamond-sword.svg' },
-      { name: 'Enchanted Book', icon: '/assets/themes/minecraft/enchanted-book.svg' },
-      { name: 'Golden Apple', icon: '/assets/themes/minecraft/golden-apple.svg' },
-      { name: 'Ender Pearl', icon: '/assets/themes/minecraft/ender-pearl.svg' },
-      { name: 'Emerald', icon: '/assets/themes/minecraft/emerald.svg' },
-      { name: 'Diamond Pickaxe', icon: '/assets/themes/minecraft/pickaxe.svg' },
-      { name: 'Redstone Dust', icon: '/assets/themes/minecraft/redstone.svg' },
-      { name: 'Bow', icon: '/assets/themes/minecraft/bow.svg' },
-      { name: 'Pixel Torch', icon: '/assets/themes/minecraft/pixel-torch.svg' },
-      { name: 'Creeper Face', icon: '/assets/themes/minecraft/creeper.svg' }
-    ],
-    overview: 'Full-stack Minecraft server operations on MGU.One, featuring custom Java plugins like Demand-Balancer (dynamic in-game economy balancing) and Pterodactyl AI Gateway (upgraded-octo-chainsaw) for headless server management.',
-    problem: 'Minecraft servers require extensive ongoing sysadmin tasks: manual world backups, player permission auditing, economy balancing, and config hot-patching. Traditional remote consoles lack safe in-game contextual intelligence.',
-    solution: 'Engineered Pterodactyl AI Gateway and Demand-Balancer Java plugins. Communicates with local AI daemons, enforces FileGuard security sandboxing, and balances economy transactions dynamically.',
+    id: 'slm-from-scratch',
+    tier: 'experiment',
+    index: '05',
+    title: '8.41M-Parameter SLM',
+    subtitle: 'Transformer Small Language Model Trained from Scratch',
+    category: 'AI/ML & Deep Learning',
+    role: 'ML Engineer',
+    timeline: '2025',
+    status: 'Completed',
+    github: null,
+    liveUrl: null,
+    overview:
+      'Decoder-only Transformer Small Language Model (8.41M parameters) implemented, trained, and evaluated from scratch in PyTorch on CUDA.',
+    problem:
+      'Understanding attention scaling, tokenization, and training stability requires building the full forward/backward training loop without high-level wrapper abstractions.',
+    solution:
+      'Implemented multi-head self-attention, positional embeddings, AdamW optimization, and validation loss evaluation loops directly in PyTorch with CUDA acceleration.',
     highlights: [
-      'Pterodactyl AI Gateway: Daemon integration bridging server control panel with headless AI for autonomous operations.',
-      'Demand-Balancer Plugin: Custom Minecraft Bukkit/Paper plugin balancing in-game shop pricing based on dynamic player supply and demand.',
-      'FileGuard Sandboxing: Strict whitelist write boundary enforcement preventing unauthorized file modifications on server configs.',
-      'Bukkit Async Threading: Fully decoupled background tasks from Bukkit main tick thread, preserving continuous 20.0 TPS stability.'
+      '8.41M trainable parameters implemented in pure PyTorch.',
+      'Custom training, checkpointing, and perplexity/loss evaluation pipeline on CUDA.',
+      'Autoregressive text generation with configurable temperature and top-k sampling.'
     ],
     metrics: [
-      { label: 'Server Stability', value: '20.0 TPS' },
-      { label: 'Plugins', value: 'Demand-Balancer' },
-      { label: 'Target Platform', value: 'Paper 1.21.4' }
+      { label: 'Parameters', value: '8.41M' },
+      { label: 'Framework', value: 'PyTorch' },
+      { label: 'Compute', value: 'CUDA' }
     ],
     architecture: [
       {
-        title: 'Pterodactyl AI Gateway (upgraded-octo-chainsaw)',
-        description: 'Communicates via asynchronous HTTP to local AI daemons for safe server evaluations and zero-cloud dependency.'
+        title: 'Custom Transformer Blocks',
+        description: 'Causal multi-head self-attention, layer normalization, and residual MLP blocks.'
       },
       {
-        title: 'Demand-Balancer Paper Plugin',
-        description: 'Java 17 plugin that calculates exponential decay curves and transaction surges to balance shop item prices in real time.'
-      },
-      {
-        title: 'FileGuard & BackupManager Security Layer',
-        description: 'Enforces strict whitelist write boundaries on server configs (server.properties, spigot.yml) and triggers automatic compressed rollbacks prior to file modifications.'
+        title: 'CUDA Training & Eval Loop',
+        description: 'Mixed-precision training with gradient clipping and validation loss tracking.'
       }
     ],
-    techStack: ['Java 17', 'Paper API 1.21.4', 'Pterodactyl AI Gateway', 'Demand-Balancer', 'FileGuard Security', 'Linux Hosting'],
-    sampleEndpoint: `// Demand-Balancer Transaction Handler
-public void onPlayerTransaction(Player player, ShopItem item, int quantity) {
-    double dynamicPrice = priceCalculator.calculateCurrentPrice(item, quantity);
-    economy.withdrawPlayer(player, dynamicPrice);
-    priceCalculator.recordPurchase(item, quantity);
-}`,
-    cheers: 42
+    techStack: ['PyTorch', 'CUDA', 'Python', 'Transformers'],
+    sampleEndpoint: null,
+    cheers: 18
+  },
+  {
+    id: 'savespark',
+    tier: 'experiment',
+    index: '06',
+    title: 'SaveSpark Energy Forecasting',
+    subtitle: 'Hourly Household Electricity Consumption Pipeline',
+    category: 'ML & Data Engineering',
+    role: 'ML Engineer',
+    timeline: '2025',
+    status: 'Completed',
+    github: null,
+    liveUrl: null,
+    overview:
+      'Hourly household electricity consumption forecasting pipeline evaluating Seasonal Naive, Linear Regression, and Random Forest models.',
+    problem:
+      'Household load profiles exhibit strong diurnal and weekly seasonality that simple rolling averages fail to capture accurately.',
+    solution:
+      'Engineered temporal lag and calendar features across hourly consumption data and benchmarked Seasonal Naive baselines against Linear Regression and Random Forest regressors.',
+    highlights: [
+      'Comparative model evaluation across Seasonal Naive, Linear Regression, and Random Forest.',
+      'Time-series feature engineering for hour-of-day, day-of-week, and lagged consumption.',
+      'Reproducible evaluation metrics (MAE/RMSE) across holdout time windows.'
+    ],
+    metrics: [
+      { label: 'Granularity', value: 'Hourly' },
+      { label: 'Models', value: '3 Benchmarked' },
+      { label: 'Stack', value: 'Python / ML' }
+    ],
+    architecture: [
+      {
+        title: 'Temporal Feature Pipeline',
+        description: 'Extracts lag features and cyclical time encodings without lookahead leakage.'
+      },
+      {
+        title: 'Model Benchmarking Suite',
+        description: 'Evaluates Seasonal Naive, Linear Regression, and Random Forest on identical splits.'
+      }
+    ],
+    techStack: ['Python', 'scikit-learn', 'Random Forest', 'Linear Regression', 'Time-Series'],
+    sampleEndpoint: null,
+    cheers: 12
+  },
+  {
+    id: 'codequest',
+    tier: 'experiment',
+    index: '07',
+    title: 'CodeQuest & CoRE VCET Platform',
+    subtitle: 'Multiplayer C Programming Event Platform',
+    category: 'Full-Stack & Community',
+    role: 'Event Platform Engineer & CoRE Member',
+    timeline: '2025',
+    status: 'Deployed',
+    github: null,
+    liveUrl: null,
+    overview:
+      'Multiplayer C programming event platform built with Next.js, PostgreSQL, and Prisma for technical competitions hosted by CoRE (Centre of Research Excellence, VCET).',
+    problem:
+      'College coding events needed synchronized multiplayer challenge state, real-time leaderboard tracking, and reliable relational persistence under concurrent student submissions.',
+    solution:
+      'Developed a Next.js + Prisma + PostgreSQL platform managing team sessions, C challenge rounds, and live scoring alongside technical community leadership at CoRE VCET.',
+    highlights: [
+      'Multiplayer challenge state and team scoring persisted in PostgreSQL via Prisma.',
+      'Built for live campus coding competitions under concurrent participant load.',
+      'Part of ongoing technical leadership and workshop initiatives at CoRE, VCET.'
+    ],
+    metrics: [
+      { label: 'Framework', value: 'Next.js' },
+      { label: 'Database', value: 'PostgreSQL' },
+      { label: 'Org', value: 'CoRE VCET' }
+    ],
+    architecture: [
+      {
+        title: 'Next.js + Prisma Event Engine',
+        description: 'Coordinates round progression, submission state, and live leaderboard queries.'
+      }
+    ],
+    techStack: ['Next.js', 'PostgreSQL', 'Prisma', 'TypeScript'],
+    sampleEndpoint: null,
+    cheers: 16
+  },
+  {
+    id: 'elibrary',
+    tier: 'experiment',
+    index: '08',
+    title: 'E-Library Management System',
+    subtitle: 'Full-Stack MERN Catalog & Borrowing System',
+    category: 'Full-Stack Web',
+    role: 'Full-Stack Developer',
+    timeline: '2025',
+    status: 'Completed',
+    github: 'https://github.com/Jnanesh321/E-Library-Management',
+    liveUrl: null,
+    overview:
+      'Full-stack library management application featuring catalog search, book availability tracking, member loan records, and dynamic overdue fine calculation.',
+    problem:
+      'Manual library logging caused inventory discrepancies, race-condition checkouts, and slow catalog lookups.',
+    solution:
+      'Built a React frontend connected to modular Express REST controllers with Mongoose schema validation, atomic copy decrements, and MongoDB compound text indexing.',
+    highlights: [
+      'Atomic checkout updates decrementing available copies to prevent over-borrowing.',
+      'Date-differential middleware calculating overdue return penalties.',
+      'MongoDB compound text indexing across book titles, ISBNs, and authors.'
+    ],
+    metrics: [
+      { label: 'Stack', value: 'MERN' },
+      { label: 'Indexing', value: 'MongoDB Text' },
+      { label: 'Pattern', value: 'REST MVC' }
+    ],
+    architecture: [
+      {
+        title: 'Express REST Controllers',
+        description: 'Modular CRUD endpoints for book catalogs, member accounts, and loan histories.'
+      },
+      {
+        title: 'MongoDB Compound Indexing',
+        description: 'Text indices across title, ISBN, and author fields for fast catalog filtering.'
+      }
+    ],
+    techStack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Mongoose'],
+    sampleEndpoint: `// POST /api/books/:id/borrow
+router.post('/books/:id/borrow', requireAuth, async (req, res) => {
+  const book = await Book.findById(req.params.id);
+  if (book.availableCopies < 1) return res.status(400).json({ error: 'Out of stock' });
+  await Loan.create({ userId: req.user.id, bookId: book._id, dueDate: addDays(14) });
+  book.availableCopies -= 1;
+  await book.save();
+  res.json({ success: true });
+});`,
+    cheers: 19
   },
   {
     id: 'game1700',
-    title: '17-00 — Express & MERN Game',
-    subtitle: 'A Game Made with Express to Master the MERN Stack',
-    category: 'Full-Stack Game & MERN Architecture',
+    tier: 'experiment',
+    index: '09',
+    title: '17-00',
+    subtitle: 'Express & MERN Game-Engine Experiment',
+    category: 'Full-Stack Game',
     role: 'Full-Stack Engineer',
     timeline: '2025',
     status: 'Completed',
     github: 'https://github.com/Jnanesh321/17-00',
     liveUrl: null,
-    theme: {
-      name: 'Arcade Amber & Slate',
-      key: 'game1700',
-      accent: '#f59e0b',
-      accent2: '#ef4444',
-      bg: '#140e06',
-      surface: '#241a0d',
-      border: 'rgba(245, 158, 11, 0.25)',
-      lightBg: '#fffbeb',
-      lightSurface: '#ffffff',
-      badge: '🎮 MERN Game'
-    },
-    overview: 'An interactive game engineered with Express.js to learn and master full-stack MERN stack principles, including state management, RESTful player action routes, and real-time game cycle updates.',
-    problem: 'Learning full-stack MERN architecture requires real-world experience handling state synchronization, asynchronous backend requests, and game event handling under active user interaction.',
-    solution: 'Developed 17-00, implementing modular Express routing, persistent session states, and clean frontend UI controllers for an engaging game loop.',
+    overview:
+      'Interactive game engineered with Express.js and the MERN stack to explore server-authoritative game loops, player action endpoints, and persistent high-score state.',
+    problem:
+      'Synchronizing turn-based game state and validating player moves cleanly across client and server.',
+    solution:
+      'Implemented modular Express game-loop routes with server-side move validation and persistent MongoDB scoreboards.',
     highlights: [
-      'Express Game Server: Modular API routing separating game rules, player actions, and scoring state.',
-      'MERN Architecture: Hands-on mastery of MongoDB document structures, Express endpoints, React views, and Node.js runtimes.',
-      'Dynamic Event Cycle: Real-time calculation of player outcomes and high scores.'
+      'Server-side move validation and state transition endpoints in Express.js.',
+      'Persistent session state and high-score leaderboard in MongoDB.'
     ],
     metrics: [
-      { label: 'Architecture', value: 'MERN Stack' },
-      { label: 'Server Engine', value: 'Express.js' },
-      { label: 'Goal', value: 'Full-Stack Mastery' }
+      { label: 'Stack', value: 'MERN' },
+      { label: 'Engine', value: 'Express.js' }
     ],
     architecture: [
       {
         title: 'Express REST Game Loop',
-        description: 'Modular endpoints managing player inputs, state transitions, and validation against game rules.'
-      },
-      {
-        title: 'State & Score Synchronization',
-        description: 'Coordinates active game turns and persists high-score leaderboards.'
+        description: 'Validates player actions against server-side rules and persists scores.'
       }
     ],
-    techStack: ['Node.js', 'Express.js', 'React', 'MongoDB', 'REST APIs', 'Game State Logic'],
-    sampleEndpoint: `// POST /api/game/action
-router.post('/action', (req, res) => {
-  const { playerId, move } = req.body;
-  const outcome = gameEngine.processMove(playerId, move);
-  res.json({ success: true, outcome });
-});`,
+    techStack: ['Node.js', 'Express.js', 'React', 'MongoDB'],
+    sampleEndpoint: null,
     cheers: 28
   }
 ];
